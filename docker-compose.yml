@@ -1,6 +1,6 @@
 services:
   calibre:
-    image: linuxserver/calibre:v9.18.0-ls433
+    image: linuxserver/calibre:v9.19.0-ls436
     container_name: calibre-swarm
     environment:
     - PUID=1000
@@ -8,6 +8,14 @@ services:
     - TZ=America/Chicago
     - PASSWORD=
     - CLI_ARGS=
+    # The LinuxServer Calibre image ships Calibre inside the image at
+    # /opt/calibre, so the image tag alone caps us at whatever Calibre
+    # LSIO last built (9.19.0 in v9.19.0-ls436). The universal-calibre mod
+    # instead installs upstream Calibre into /app/calibre and repoints
+    # /usr/bin/calibre, calibre-server, calibredb and ebook-convert at it.
+    # Pinned to the versioned mod tag so the Calibre version is explicit
+    # and does not silently advance when the floating tag moves.
+    - DOCKER_MODS=linuxserver/mods:universal-calibre-v9.20.0
     volumes:
     - calibre-swarm_config:/config
     # The shared Calibre library, mounted over the GUI's default library

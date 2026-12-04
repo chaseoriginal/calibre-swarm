@@ -10,6 +10,12 @@ services:
     - CLI_ARGS=
     volumes:
     - calibre-swarm_config:/config
+    # The shared Calibre library, mounted over the GUI's default library
+    # directory (/config/Calibre Library) so the desktop app opens the same
+    # library Calibre-Web serves. This is a NESTED mount (a volume inside
+    # another volume's mount point); Docker applies mounts in path-depth
+    # order, so the deeper one wins.
+    - calibre-library:/config/Calibre Library
     ports:
     - target: 8080
       published: 8080
@@ -37,3 +43,5 @@ services:
 volumes:
   calibre-swarm_config:
     name: calibre-swarm_config
+  calibre-library:
+    name: calibre-library
